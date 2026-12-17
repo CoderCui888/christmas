@@ -11,225 +11,256 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 30%, #1a2a4a 0%, #0b1120 55%, #05070d 100%);
+      background: radial-gradient(ellipse at 50% 28%, #1b2f55 0%, #0c1428 50%, #04060c 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       cursor: pointer;
       user-select: none;
     }
 
-    /* 星空背景 */
-    .stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
+    /* ---------- 星空 ---------- */
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
     .star {
-      position: absolute;
-      border-radius: 50%;
-      background: #fff;
+      position: absolute; border-radius: 50%; background: #fff;
       animation: twinkle 3s ease-in-out infinite;
     }
     @keyframes twinkle {
-      0%, 100% { opacity: 0.25; transform: scale(1); }
-      50% { opacity: 0.9; transform: scale(1.3); }
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.4); }
     }
 
-    /* 地面雪堆 */
+    /* ---------- 地面雪堆 ---------- */
     .ground {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      height: 18vh;
-      background: linear-gradient(to top, rgba(255,255,255,0.16), rgba(255,255,255,0.02) 70%, transparent);
-      border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-      z-index: 2;
-      pointer-events: none;
+      position: fixed; left: 0; right: 0; bottom: 0; height: 16vh;
+      background: linear-gradient(to top, rgba(255,255,255,0.18), rgba(255,255,255,0.04) 65%, transparent);
+      border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+      z-index: 2; pointer-events: none;
     }
 
-    /* 舞台 */
+    /* ---------- 舞台 ---------- */
     .stage {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
       z-index: 5;
+      perspective: 1200px;
     }
 
-    /* 树容器：持续旋转 */
+    /* 旋转容器 */
     .tree-wrap {
       position: relative;
-      width: min(74vw, 520px);
-      aspect-ratio: 1 / 1.25;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      transform-origin: 50% 88%;
-      animation: treeSpin 18s linear infinite;
+      width: min(78vw, 560px);
+      aspect-ratio: 1 / 1.32;
+      transform-origin: 50% 92%;
+      animation: treeSpin 20s linear infinite;
       will-change: transform;
+      transform-style: preserve-3d;
     }
-
     @keyframes treeSpin {
       from { transform: rotateY(0deg); }
       to { transform: rotateY(360deg); }
     }
 
-    /* 树干 */
+    /* ---------- 树干 ---------- */
     .trunk {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 9%;
-      height: 14%;
-      background: linear-gradient(to right, #5a3a1e, #8a5a2e 45%, #5a3a1e);
-      border-radius: 4px 4px 2px 2px;
-      box-shadow: inset -4px 0 6px rgba(0,0,0,0.35);
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 10%; height: 13%;
+      background: linear-gradient(to right, #4a2d16, #8a5a2e 45%, #4a2d16);
+      border-radius: 5px 5px 3px 3px;
+      box-shadow: inset -5px 0 8px rgba(0,0,0,0.4);
       z-index: 1;
     }
 
-    /* 树身：三层三角 */
+    /* ---------- 树体 ---------- */
     .tree {
       position: absolute;
-      bottom: 10%;
+      bottom: 8%;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      height: 88%;
+      height: 92%;
       z-index: 2;
-      filter: drop-shadow(0 0 30px rgba(80, 200, 140, 0.25));
+      filter: drop-shadow(0 0 34px rgba(70, 210, 140, 0.28));
     }
 
+    /* 6 层树冠，从上到下逐渐变宽 */
     .tier {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
       clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-      border-radius: 0 0 12px 12px;
+      border-radius: 0 0 10px 10px;
+      overflow: visible;
     }
 
-    .tier-1 {
-      top: 0;
-      width: 58%;
-      height: 46%;
-      background: linear-gradient(160deg, #1f7a4d 0%, #145c3a 55%, #0d3f27 100%);
-    }
-    .tier-2 {
-      top: 26%;
-      width: 80%;
-      height: 48%;
-      background: linear-gradient(160deg, #25935c 0%, #176945 55%, #0f4a2f 100%);
-    }
-    .tier-3 {
-      top: 52%;
-      width: 100%;
-      height: 48%;
-      background: linear-gradient(160deg, #2ca86a 0%, #1b7a50 55%, #125236 100%);
-    }
+    .tier-1 { top: 0%;    width: 34%; height: 30%; background: linear-gradient(160deg, #2fb673 0%, #1a7a4a 55%, #0f4c2d 100%); z-index: 6; }
+    .tier-2 { top: 16%;   width: 48%; height: 34%; background: linear-gradient(160deg, #2aa868 0%, #186f43 55%, #0e4529 100%); z-index: 5; }
+    .tier-3 { top: 32%;   width: 62%; height: 38%; background: linear-gradient(160deg, #33bd7a 0%, #1c7f4f 55%, #0f4a2e 100%); z-index: 4; }
+    .tier-4 { top: 48%;   width: 76%; height: 42%; background: linear-gradient(160deg, #28a266 0%, #176c42 55%, #0d4127 100%); z-index: 3; }
+    .tier-5 { top: 64%;   width: 90%; height: 44%; background: linear-gradient(160deg, #34c07c 0%, #1d8351 55%, #0f4a2e 100%); z-index: 2; }
+    .tier-6 { top: 78%;   width: 100%; height: 46%; background: linear-gradient(160deg, #249a60 0%, #15643c 55%, #0b3a22 100%); z-index: 1; }
 
-    /* 树身上的雪层装饰 */
+    /* 每层顶部的积雪 */
     .snow-cap {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      height: 100%;
+      position: absolute; inset: 0;
       clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-      background: linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 26%, transparent 52%);
+      background: linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 22%, transparent 48%);
+      pointer-events: none;
+    }
+
+    /* 雪粒纹理：让树冠表面有细碎亮点 */
+    .tier::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 40%, rgba(255,255,255,0.55) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 55% 70%, rgba(255,255,255,0.45) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 30%, rgba(255,255,255,0.5) 0 1.3px, transparent 2px),
+        radial-gradient(circle at 38% 85%, rgba(255,255,255,0.4) 0 1px, transparent 2px);
+      background-size: 34px 34px, 46px 46px, 40px 40px, 52px 52px;
+      opacity: 0.7;
       pointer-events: none;
     }
 
     /* 顶部星星 */
     .topper {
       position: absolute;
-      top: -4%;
+      top: -5%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: clamp(28px, 6vw, 46px);
-      z-index: 3;
-      filter: drop-shadow(0 0 14px rgba(255, 220, 100, 0.9));
+      font-size: clamp(30px, 6.5vw, 52px);
+      z-index: 10;
+      filter: drop-shadow(0 0 16px rgba(255, 215, 90, 0.95))
+              drop-shadow(0 0 34px rgba(255, 180, 40, 0.6));
       animation: starPulse 2s ease-in-out infinite;
     }
     @keyframes starPulse {
-      0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.15); }
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+      50% { transform: translateX(-50%) scale(1.14) rotate(8deg); }
     }
 
-    /* 彩灯 */
+    /* 彩球 */
+    .ornament {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 8;
+      transform: translate(-50%, -50%);
+      box-shadow: inset -2px -2px 4px rgba(0,0,0,0.35),
+                  inset 2px 2px 4px rgba(255,255,255,0.55),
+                  0 0 10px currentColor;
+      animation: ornamentGlow 2.6s ease-in-out infinite;
+    }
+    @keyframes ornamentGlow {
+      0%, 100% { filter: brightness(0.85); }
+      50% { filter: brightness(1.25); }
+    }
+
+    /* 彩灯（小光点） */
     .light {
       position: absolute;
-      width: 9px;
-      height: 9px;
       border-radius: 50%;
-      z-index: 4;
-      animation: blink 1.8s ease-in-out infinite;
+      z-index: 9;
+      transform: translate(-50%, -50%);
+      animation: lightBlink 1.6s ease-in-out infinite;
     }
-    @keyframes blink {
-      0%, 100% { opacity: 0.4; box-shadow: 0 0 4px currentColor; }
-      50% { opacity: 1; box-shadow: 0 0 14px currentColor, 0 0 22px currentColor; }
+    @keyframes lightBlink {
+      0%, 100% { opacity: 0.35; box-shadow: 0 0 3px currentColor; }
+      50% { opacity: 1; box-shadow: 0 0 12px currentColor, 0 0 22px currentColor; }
     }
 
-    /* 雪花层 */
-    #snowLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
+    /* 礼物盒 */
+    .gift {
+      position: absolute;
+      z-index: 9;
+      border-radius: 3px;
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35), inset -3px -3px 5px rgba(0,0,0,0.25);
       overflow: hidden;
     }
-
-    .flake {
+    .gift::before {
+      content: "";
       position: absolute;
-      top: -10px;
-      border-radius: 50%;
-      background: #fff;
-      opacity: 0.9;
-      will-change: transform, opacity;
-      box-shadow: 0 0 6px rgba(255,255,255,0.7);
+      left: 50%; top: 0; bottom: 0;
+      width: 22%;
+      transform: translateX(-50%);
+      background: rgba(255, 215, 100, 0.9);
+    }
+    .gift::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      height: 22%;
+      transform: translateY(-50%);
+      background: rgba(255, 215, 100, 0.9);
     }
 
-    /* 提示文字 */
-    .hint {
-      position: fixed;
-      bottom: 22px;
+    /* 花环 */
+    .garland {
+      position: absolute;
       left: 50%;
+      width: 82%;
+      height: 12px;
       transform: translateX(-50%);
-      z-index: 30;
-      color: rgba(255, 255, 255, 0.55);
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
+      border-radius: 50%;
+      border-top: 3px dashed rgba(255, 220, 120, 0.85);
+      filter: drop-shadow(0 0 6px rgba(255, 200, 80, 0.7));
+      z-index: 7;
       pointer-events: none;
+    }
+
+    /* ---------- 雪花层 ---------- */
+    #snowLayer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: 0; left: 0;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(255,255,255,0.8);
+      will-change: transform, opacity;
+    }
+
+    .hint {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      z-index: 30; color: rgba(255,255,255,0.6);
+      font-size: 0.8rem; letter-spacing: 0.18em; pointer-events: none;
       animation: hintFade 3s ease-in-out infinite;
     }
     @keyframes hintFade {
       0%, 100% { opacity: 0.35; }
-      50% { opacity: 0.75; }
+      50% { opacity: 0.8; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 星空 -->
   <div class="stars" id="stars"></div>
-
-  <!-- 地面 -->
   <div class="ground"></div>
 
-  <!-- 树舞台 -->
   <div class="stage">
     <div class="tree-wrap" id="treeWrap">
       <div class="trunk"></div>
       <div class="tree" id="tree">
+        <!-- 6 层树冠 -->
         <div class="tier tier-1"><div class="snow-cap"></div></div>
         <div class="tier tier-2"><div class="snow-cap"></div></div>
         <div class="tier tier-3"><div class="snow-cap"></div></div>
+        <div class="tier tier-4"><div class="snow-cap"></div></div>
+        <div class="tier tier-5"><div class="snow-cap"></div></div>
+        <div class="tier tier-6"><div class="snow-cap"></div></div>
+
+        <!-- 花环（装饰弧线） -->
+        <div class="garland" style="top: 20%;"></div>
+        <div class="garland" style="top: 38%; width: 68%;"></div>
+        <div class="garland" style="top: 56%; width: 84%;"></div>
+        <div class="garland" style="top: 74%; width: 96%;"></div>
+
         <div class="topper">⭐</div>
+
+        <!-- 装饰由 JS 生成 -->
       </div>
     </div>
   </div>
 
-  <!-- 雪花层 -->
   <div id="snowLayer"></div>
 
   <div class="hint">点击圣诞树 · 抖落雪花</div>
@@ -238,8 +269,7 @@
     (function() {
       // ---------- 星空 ----------
       const starsEl = document.getElementById('stars');
-      const starCount = 90;
-      for (let i = 0; i < starCount; i++) {
+      for (let i = 0; i < 100; i++) {
         const s = document.createElement('div');
         s.className = 'star';
         const size = Math.random() * 2.2 + 0.8;
@@ -252,62 +282,141 @@
         starsEl.appendChild(s);
       }
 
-      // ---------- 彩灯 ----------
       const tree = document.getElementById('tree');
-      const colors = ['#ff4d6d', '#ffd166', '#4cc9f0', '#b388ff', '#7cf29c', '#ff9f1c'];
-      const lightPositions = [
-        { left: '38%', top: '22%' }, { left: '62%', top: '22%' },
-        { left: '30%', top: '40%' }, { left: '50%', top: '36%' }, { left: '70%', top: '40%' },
-        { left: '22%', top: '60%' }, { left: '40%', top: '56%' }, { left: '60%', top: '56%' }, { left: '78%', top: '60%' },
-        { left: '16%', top: '80%' }, { left: '34%', top: '76%' }, { left: '50%', top: '80%' }, { left: '66%', top: '76%' }, { left: '84%', top: '80%' }
+
+      // ---------- 树冠几何参数（用于精准放装饰和抖雪） ----------
+      // 每层：top 起始百分比、width 宽度百分比、height 高度百分比
+      const TIERS = [
+        { top: 0,  width: 34, height: 30 },
+        { top: 16, width: 48, height: 34 },
+        { top: 32, width: 62, height: 38 },
+        { top: 48, width: 76, height: 42 },
+        { top: 64, width: 90, height: 44 },
+        { top: 78, width: 100, height: 46 }
       ];
-      lightPositions.forEach((pos, i) => {
-        const l = document.createElement('div');
-        l.className = 'light';
-        l.style.left = pos.left;
-        l.style.top = pos.top;
-        const color = colors[i % colors.length];
-        l.style.background = color;
-        l.style.color = color;
-        l.style.animationDelay = (Math.random() * 1.8) + 's';
-        tree.appendChild(l);
+
+      // 在某一层三角形内取一个点（以树容器百分比表示）
+      function pointInTier(tierIndex, yRatio, xRatio) {
+        const t = TIERS[tierIndex];
+        // yRatio: 0=层顶, 1=层底；xRatio: 0~1 横向位置（0.5 为中心）
+        const y = t.top + t.height * yRatio;
+        // 三角形在该高度处的半宽
+        const halfWidth = (t.width / 2) * yRatio;
+        const x = 50 + (xRatio - 0.5) * 2 * halfWidth;
+        return { x, y };
+      }
+
+      // ---------- 生成彩球 ----------
+      const ornamentColors = ['#ff3b5c', '#ffd23f', '#3ec1ff', '#b36bff', '#4dff8a', '#ff8c1a', '#ff5eb3'];
+      function addOrnament(tierIndex, yRatio, xRatio, size) {
+        const pos = pointInTier(tierIndex, yRatio, xRatio);
+        const el = document.createElement('div');
+        el.className = 'ornament';
+        const color = ornamentColors[Math.floor(Math.random() * ornamentColors.length)];
+        el.style.left = pos.x + '%';
+        el.style.top = pos.y + '%';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.background = `radial-gradient(circle at 35% 30%, #fff, ${color} 60%, rgba(0,0,0,0.45) 100%)`;
+        el.style.color = color;
+        el.style.animationDelay = (Math.random() * 2.6) + 's';
+        tree.appendChild(el);
+      }
+
+      // 每层挂几个彩球
+      TIERS.forEach((_, i) => {
+        const count = 3 + i;
+        for (let k = 0; k < count; k++) {
+          const yRatio = 0.45 + Math.random() * 0.5;
+          const xRatio = 0.2 + Math.random() * 0.6;
+          const size = 11 + Math.random() * 7;
+          addOrnament(i, yRatio, xRatio, size);
+        }
+      });
+
+      // ---------- 生成彩灯 ----------
+      const lightColors = ['#ffe066', '#ff5c7a', '#5ce1ff', '#b388ff', '#7cffa8'];
+      function addLight(tierIndex, yRatio, xRatio) {
+        const pos = pointInTier(tierIndex, yRatio, xRatio);
+        const el = document.createElement('div');
+        el.className = 'light';
+        const color = lightColors[Math.floor(Math.random() * lightColors.length)];
+        const size = 4 + Math.random() * 3;
+        el.style.left = pos.x + '%';
+        el.style.top = pos.y + '%';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.background = color;
+        el.style.color = color;
+        el.style.animationDelay = (Math.random() * 1.8) + 's';
+        el.style.animationDuration = (1.2 + Math.random() * 1.4) + 's';
+        tree.appendChild(el);
+      }
+
+      TIERS.forEach((_, i) => {
+        const count = 6 + i * 2;
+        for (let k = 0; k < count; k++) {
+          const yRatio = 0.3 + Math.random() * 0.65;
+          const xRatio = 0.12 + Math.random() * 0.76;
+          addLight(i, yRatio, xRatio);
+        }
+      });
+
+      // ---------- 生成礼物盒 ----------
+      const giftColors = ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#9d4edd', '#ff7b00', '#ff4d8d'];
+      function addGift(tierIndex, yRatio, xRatio) {
+        const pos = pointInTier(tierIndex, yRatio, xRatio);
+        const el = document.createElement('div');
+        el.className = 'gift';
+        const w = 16 + Math.random() * 14;
+        const h = w * (0.75 + Math.random() * 0.35);
+        const color = giftColors[Math.floor(Math.random() * giftColors.length)];
+        el.style.left = pos.x + '%';
+        el.style.top = pos.y + '%';
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+        el.style.background = `linear-gradient(140deg, ${color}, rgba(0,0,0,0.35))`;
+        el.style.setProperty('--rot', (Math.random() * 24 - 12) + 'deg');
+        tree.appendChild(el);
+      }
+
+      // 礼物主要挂在中下层，更显眼
+      [2, 3, 4, 5].forEach(tierIndex => {
+        const count = 3 + (tierIndex - 2);
+        for (let k = 0; k < count; k++) {
+          const yRatio = 0.55 + Math.random() * 0.38;
+          const xRatio = 0.2 + Math.random() * 0.6;
+          addGift(tierIndex, yRatio, xRatio);
+        }
       });
 
       // ---------- 雪花系统 ----------
       const snowLayer = document.getElementById('snowLayer');
       const flakes = [];
-      const MAX_FLAKES = 420;
-      let rafId = null;
+      const MAX_FLAKES = 480;
 
       function createFlake(x, y, burst) {
-        const size = burst
-          ? 3 + Math.random() * 6
-          : 2 + Math.random() * 4;
-        const flake = document.createElement('div');
-        flake.className = 'flake';
-        flake.style.width = size + 'px';
-        flake.style.height = size + 'px';
-
-        // 起始位置：树冠区域随机分布
-        flake.style.left = x + 'px';
-        flake.style.top = y + 'px';
+        const size = burst ? (3 + Math.random() * 6) : (2 + Math.random() * 3.5);
+        const el = document.createElement('div');
+        el.className = 'flake';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
         const data = {
-          el: flake,
-          x: x,
-          y: y,
-          vx: (Math.random() - 0.5) * (burst ? 7 : 2.2),
-          vy: burst ? (Math.random() * 4 + 1) : (Math.random() * 1.5 + 0.6),
-          size: size,
+          el, x, y,
+          vx: (Math.random() - 0.5) * (burst ? 5.5 : 1.6),
+          vy: burst ? (Math.random() * 3.5 + 0.8) : (Math.random() * 1.2 + 0.5),
+          size,
           rotation: Math.random() * 360,
-          spin: (Math.random() - 0.5) * 6,
+          spin: (Math.random() - 0.5) * 5,
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.02 + Math.random() * 0.03,
           life: 1,
-          groundY: window.innerHeight - 60 - Math.random() * 60
+          groundY: window.innerHeight - 50 - Math.random() * 70
         };
 
-        snowLayer.appendChild(flake);
+        snowLayer.appendChild(el);
         flakes.push(data);
         return data;
       }
@@ -318,58 +427,65 @@
         flakes.splice(index, 1);
       }
 
-      // 点击树：从树冠范围大量抖落雪花
-      function burstSnow() {
-        const rect = tree.getBoundingClientRect();
-        const count = 150;
-        for (let i = 0; i < count; i++) {
-          // 在树冠三角形区域内随机取点
-          const t = Math.random();
-          const yRatio = t * 0.85 + 0.05;
-          const spread = t * 0.5 + 0.15;
-          const xRatio = 0.5 + (Math.random() - 0.5) * spread;
-          const x = rect.left + rect.width * xRatio + (Math.random() - 0.5) * 20;
-          const y = rect.top + rect.height * yRatio + (Math.random() - 0.5) * 20;
+      // 点击：只从树体表面取样抖雪
+      function burstSnowFromTree() {
+        const treeRect = tree.getBoundingClientRect();
+        const count = 170;
 
-          if (flakes.length < MAX_FLAKES) {
-            createFlake(x, y, true);
-          }
+        for (let i = 0; i < count; i++) {
+          if (flakes.length >= MAX_FLAKES) break;
+
+          // 随机选一层
+          const tierIndex = Math.floor(Math.random() * TIERS.length);
+          const t = TIERS[tierIndex];
+
+          // 在该层三角形内随机取点，保证落在树冠表面上
+          const yRatio = 0.15 + Math.random() * 0.85;
+          const xRatio = 0.1 + Math.random() * 0.8;
+
+          // 计算树容器内的百分比位置
+          const localY = t.top + t.height * yRatio;
+          const halfWidth = (t.width / 2) * yRatio;
+          const localX = 50 + (xRatio - 0.5) * 2 * halfWidth;
+
+          // 转换为视口坐标
+          const x = treeRect.left + treeRect.width * (localX / 100);
+          const y = treeRect.top + treeRect.height * (localY / 100);
+
+          createFlake(x, y, true);
         }
       }
 
-      // 持续飘落的环境雪
+      // 环境飘雪
       function ambientSnow() {
-        if (flakes.length < MAX_FLAKES - 60) {
+        if (flakes.length < MAX_FLAKES - 80) {
           const x = Math.random() * window.innerWidth;
-          const y = -10 - Math.random() * 40;
+          const y = -10 - Math.random() * 30;
           createFlake(x, y, false);
         }
       }
 
-      // 动画循环
+      // 动画
       function animate() {
         for (let i = flakes.length - 1; i >= 0; i--) {
           const f = flakes[i];
 
-          // 物理更新
           f.swayPhase += f.swaySpeed;
-          f.vx += Math.sin(f.swayPhase) * 0.06;
-          f.vy += 0.045; // 重力
-          f.vx *= 0.995; // 空气阻力
-          f.vy = Math.min(f.vy, 4.2);
+          f.vx += Math.sin(f.swayPhase) * 0.05;
+          f.vy += 0.04;
+          f.vx *= 0.996;
+          f.vy = Math.min(f.vy, 4);
 
           f.x += f.vx;
           f.y += f.vy;
           f.rotation += f.spin;
 
-          // 接近地面时减速淡出
           if (f.y > f.groundY) {
-            f.vy *= 0.86;
+            f.vy *= 0.85;
             f.vx *= 0.9;
-            f.life -= 0.045;
+            f.life -= 0.05;
           }
 
-          // 超出屏幕左右或已消失
           if (f.x < -30 || f.x > window.innerWidth + 30 || f.life <= 0 || f.y > window.innerHeight + 20) {
             removeFlake(i);
             continue;
@@ -377,28 +493,25 @@
 
           f.el.style.transform =
             `translate3d(${f.x}px, ${f.y}px, 0) rotate(${f.rotation}deg)`;
-          f.el.style.opacity = Math.max(0, f.life * 0.9);
+          f.el.style.opacity = Math.max(0, f.life * 0.92);
         }
-
-        rafId = requestAnimationFrame(animate);
+        requestAnimationFrame(animate);
       }
 
-      // 点击任意位置（主要是树）触发
+      // 点击触发
       document.addEventListener('pointerdown', (e) => {
-        // 避免点到提示文字等无关元素也触发也没关系，这里统一触发
-        burstSnow();
+        // 如果点到树附近，或者直接点击任意处，都从树表面抖雪
+        burstSnowFromTree();
       });
 
-      // 窗口大小变化时清理出界雪花
       window.addEventListener('resize', () => {
         for (let i = flakes.length - 1; i >= 0; i--) {
           if (flakes[i].y > window.innerHeight + 40) removeFlake(i);
         }
       });
 
-      // 启动
       animate();
-      setInterval(ambientSnow, 260);
+      setInterval(ambientSnow, 240);
     })();
   </script>
 </body>
