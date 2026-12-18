@@ -24,7 +24,6 @@
       cursor: crosshair;
     }
 
-    /* 顶部 HUD */
     .hud {
       position: fixed;
       top: 18px;
@@ -73,7 +72,6 @@
       transform: scale(1.35);
     }
 
-    /* 开始 / 结束遮罩 */
     .overlay {
       position: fixed;
       inset: 0;
@@ -157,7 +155,6 @@
 
   <canvas id="gameCanvas"></canvas>
 
-  <!-- HUD -->
   <div class="hud">
     <div class="hud-item">
       <span class="hud-label">分数</span>
@@ -173,14 +170,12 @@
     </div>
   </div>
 
-  <!-- 开始遮罩 -->
   <div class="overlay" id="startOverlay">
     <h1>戳泡泡</h1>
     <p>点击或划过的泡泡会爆掉<br>60 秒内尽量多戳，连击越高分越多</p>
     <button class="btn" id="startBtn">开始游戏</button>
   </div>
 
-  <!-- 结束遮罩 -->
   <div class="overlay hidden" id="endOverlay">
     <span class="final-label">最终得分</span>
     <span class="final-score" id="finalScore">0</span>
@@ -216,7 +211,6 @@
       resize();
       window.addEventListener('resize', resize);
 
-      // ---------- 音效（WebAudio 合成，无外部资源） ----------
       let audioCtx = null;
       function ensureAudio() {
         if (!audioCtx) {
@@ -243,7 +237,6 @@
         osc.stop(t + 0.18);
       }
 
-      // ---------- 游戏状态 ----------
       const STATE = { READY: 0, PLAYING: 1, OVER: 2 };
       let state = STATE.READY;
 
@@ -268,16 +261,19 @@
         [77, 255, 138]
       ];
 
-      // ---------- 泡泡 ----------
+      // ---------- 泡泡（速度已调快） ----------
       function spawnBubble() {
         const radius = 26 + Math.random() * 34;
         const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
         const x = radius + Math.random() * (W - radius * 2);
         const y = H + radius + Math.random() * 80;
-        const speed = 55 + Math.random() * 55;
+        // 原 55 + 55 -> 现 120 + 110
+        const speed = 120 + Math.random() * 110;
         const wobblePhase = Math.random() * Math.PI * 2;
-        const wobbleSpeed = 0.6 + Math.random() * 1.1;
-        const wobbleAmp = 12 + Math.random() * 22;
+        // 原 0.6 + 1.1 -> 现 0.9 + 1.6
+        const wobbleSpeed = 0.9 + Math.random() * 1.6;
+        // 原 12 + 22 -> 现 18 + 30
+        const wobbleAmp = 18 + Math.random() * 30;
 
         bubbles.push({
           x, y,
@@ -328,7 +324,6 @@
         timeVal.textContent = Math.max(0, Math.ceil(timeLeft));
       }
 
-      // ---------- 粒子 ----------
       function burstParticles(x, y, color) {
         const count = 14;
         for (let i = 0; i < count; i++) {
@@ -346,7 +341,6 @@
         }
       }
 
-      // ---------- 戳泡泡判定 ----------
       function popBubble(b) {
         b.alive = false;
         burstParticles(b.x, b.y, b.color);
@@ -375,7 +369,6 @@
         }
       }
 
-      // ---------- 输入 ----------
       function getPos(e) {
         if (e.touches && e.touches.length) {
           return { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -401,11 +394,8 @@
 
       window.addEventListener('pointerup', () => { pointerDown = false; });
       window.addEventListener('pointercancel', () => { pointerDown = false; });
-
-      // 防止右键菜单干扰
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
-      // ---------- 更新 ----------
       let spawnAccumulator = 0;
 
       function update(dt) {
@@ -419,7 +409,6 @@
             endGame();
           }
 
-          // 连击衰减
           if (comboTimer > 0) {
             comboTimer -= dt;
             if (comboTimer <= 0 && combo > 1) {
@@ -429,16 +418,15 @@
             }
           }
 
-          // 生成泡泡：随时间加快
+          // 生成更快：原 0.55-0.004 -> 现 0.42-0.0045，下限 0.12
           spawnAccumulator += dt;
-          const spawnInterval = Math.max(0.16, 0.55 - elapsed * 0.004);
+          const spawnInterval = Math.max(0.12, 0.42 - elapsed * 0.0045);
           while (spawnAccumulator >= spawnInterval) {
             spawnAccumulator -= spawnInterval;
-            if (bubbles.length < 60) spawnBubble();
+            if (bubbles.length < 80) spawnBubble();
           }
         }
 
-        // 泡泡运动
         for (let i = bubbles.length - 1; i >= 0; i--) {
           const b = bubbles[i];
           if (!b.alive) {
@@ -452,7 +440,6 @@
 
           if (b.y + b.radius < -20) {
             bubbles.splice(i, 1);
-            // 泡泡跑掉会重置连击
             if (state === STATE.PLAYING && combo > 1) {
               combo = 1;
               comboTimer = 0;
@@ -461,7 +448,6 @@
           }
         }
 
-        // 粒子
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx * dt;
@@ -476,9 +462,7 @@
         updateHUD();
       }
 
-      // ---------- 绘制 ----------
       function drawBackground() {
-        // 用 canvas 自绘径向渐变，避免和 body 重复
         const g = ctx.createRadialGradient(W * 0.5, H * 0.35, 0, W * 0.5, H * 0.35, Math.max(W, H) * 0.75);
         g.addColorStop(0, '#1e2b4d');
         g.addColorStop(0.55, '#0d1424');
@@ -486,7 +470,6 @@
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
 
-        // 漂浮光点
         const t = elapsed;
         for (let i = 0; i < 26; i++) {
           const px = (Math.sin(i * 12.9898 + t * 0.25) * 0.5 + 0.5) * W;
@@ -506,7 +489,6 @@
           const pulse = 1 + Math.sin(b.pulse) * 0.035;
           const radius = b.radius * pulse;
 
-          // 光晕
           const glow = ctx.createRadialGradient(b.x, b.y, radius * 0.2, b.x, b.y, radius * 1.6);
           glow.addColorStop(0, `rgba(${r}, ${g}, ${bl}, 0.16)`);
           glow.addColorStop(1, `rgba(${r}, ${g}, ${bl}, 0)`);
@@ -515,7 +497,6 @@
           ctx.arc(b.x, b.y, radius * 1.6, 0, Math.PI * 2);
           ctx.fill();
 
-          // 主体
           const body = ctx.createRadialGradient(
             b.x - radius * 0.35, b.y - radius * 0.35, radius * 0.1,
             b.x, b.y, radius
@@ -528,14 +509,12 @@
           ctx.arc(b.x, b.y, radius, 0, Math.PI * 2);
           ctx.fill();
 
-          // 描边
           ctx.strokeStyle = `rgba(${r}, ${g}, ${bl}, 0.8)`;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(b.x, b.y, radius, 0, Math.PI * 2);
           ctx.stroke();
 
-          // 高光
           ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
           ctx.beginPath();
           ctx.ellipse(
@@ -565,7 +544,6 @@
         drawParticles();
       }
 
-      // ---------- 主循环 ----------
       function loop(now) {
         if (!lastTime) lastTime = now;
         let dt = (now - lastTime) / 1000;
@@ -577,11 +555,9 @@
         requestAnimationFrame(loop);
       }
 
-      // ---------- 按钮 ----------
       document.getElementById('startBtn').addEventListener('click', startGame);
       document.getElementById('restartBtn').addEventListener('click', startGame);
 
-      // 启动
       requestAnimationFrame(loop);
     })();
   </script>
